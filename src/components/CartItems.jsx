@@ -81,7 +81,7 @@ const CartItems = (props) => {
       </div>
 
       <Checkout toggle={toggle} modal={modal} onSubmit={placeOrder}
-                whatsappUrl={(args) => whatsappOrderUrl(args, itemsInCart)}
+                whatsappUrl={(args) => whatsappOrderUrl(args, itemsInCart, props.content)}
                 locals={locals}/>
     </>
   );
@@ -90,6 +90,7 @@ const CartItems = (props) => {
 const mapStateToProps = state => ({
   itemsInCart: state.inCart,
   locals: state.localization,
+  content: state.content,
 });
 
 const mapDispatchToProps = dispatch => ({

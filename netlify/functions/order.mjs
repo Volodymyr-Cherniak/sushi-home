@@ -3,13 +3,14 @@
 //   TELEGRAM_BOT_TOKEN – token from @BotFather
 //   TELEGRAM_CHAT_ID   – your chat id (where the bot writes)
 import {buildOrderText, validateOrder} from "../../src/order/orderText.js";
+import {loadContent} from "../lib/store.mjs";
 
 const json = (status, body) => new Response(JSON.stringify(body), {
   status,
   headers: {'Content-Type': 'application/json'},
 });
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method !== 'POST') return json(405, {ok: false, error: 'method'});
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -29,14 +30,17 @@ export default async (req) => {
   // hidden "website" field: real people never fill it, simple bots do
   if (order.website) return json(200, {ok: true});
 
-  const problem = validateOrder(order, order.items);
+  // prices and the stop-list come from the menu the manager edits
+  const content = await loadContent(context);
+
+  const problem = validateOrder(order, order.items, content);
   if (problem) return json(400, {ok: false, error: problem});
 
   try {
     const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: chatId, text: buildOrderText(order, order.items)}),
+      body: JSON.stringify({chat_id: chatId, text: buildOrderText(order, order.items, content)}),
     });
     if (!tg.ok) {
       console.error('Telegram error', tg.status, await tg.text());

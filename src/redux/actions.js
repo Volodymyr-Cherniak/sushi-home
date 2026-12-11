@@ -29,3 +29,7 @@ export function clearCurrentItem() {
 export function changeLanguage(boolean) {
   return {type: 'CHANGE_LANGUAGE', payload: boolean}
 }
+
+export function setContent(content) {
+  return {type: 'SET_CONTENT', payload: content}
+}

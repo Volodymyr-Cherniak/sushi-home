@@ -36,7 +36,7 @@ const Item = (props) => {
         <div className="dish-foot">
           <div>
             <span className="price">{price} {currency}</span>
-            <span className="weight">{weight}</span>
+            {weight && <span className="weight">{weight}</span>}
           </div>
           <button className={itemInCart ? 'btn btn-incart' : 'btn btn-accent'}
                   onClick={() => addItemInCart(currentItem)}>
