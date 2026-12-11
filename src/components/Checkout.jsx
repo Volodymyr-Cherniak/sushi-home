@@ -1,5 +1,4 @@
-import React, {useState} from "react";
-import {Button, Form, FormGroup, Input, Label, Modal, ModalBody, ModalFooter, ModalHeader} from "reactstrap";
+import React, {useEffect, useState} from "react";
 
 const Checkout = (props) => {
   const {toggle, modal, sendEmail, locals} = props;
@@ -8,6 +7,18 @@ const Checkout = (props) => {
   const [phone, setPhone] = useState('');
   const [sushiSticks, setSushiSticks] = useState('');
   const [info, setInfo] = useState('');
+
+  // Close on Escape and lock page scroll while the modal is open
+  useEffect(() => {
+    if (!modal) return;
+    const onKey = (e) => e.key === 'Escape' && toggle();
+    document.addEventListener('keydown', onKey);
+    document.body.classList.add('modal-open');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.classList.remove('modal-open');
+    };
+  }, [modal, toggle]);
 
   const submitButton = () => {
     //sendText({name, phone, sushiSticks, info}); //from twilio to whatsapp
@@ -19,48 +30,58 @@ const Checkout = (props) => {
     toggle();
   }
 
+  if (!modal) return null;
+
   return (
-    <div>
-      <Modal isOpen={modal} toggle={toggle}>
-        <ModalHeader toggle={toggle}>{locals.checkoutPage.generalText}</ModalHeader>
-        <ModalBody>
-          <Form>
-            <FormGroup>
-              <Label for="name">{locals.checkoutPage.name}</Label>
+    <>
+      <div className="modal d-block" tabIndex="-1" role="dialog" aria-modal="true" onClick={toggle}>
+        <div className="modal-dialog" onClick={e => e.stopPropagation()}>
+          <div className="modal-content">
+            <div className="modal-header">
+              <h5 className="modal-title">{locals.checkoutPage.generalText}</h5>
+              <button type="button" className="btn-close" aria-label="Close" onClick={toggle}/>
+            </div>
+            <div className="modal-body">
+              <form>
+                <div className="mb-3">
+                  <label htmlFor="name" className="form-label">{locals.checkoutPage.name}</label>
+                  <input id="name" className="form-control" type="text" name="name" value={name} required
+                         onChange={e => setName(e.target.value)}
+                         placeholder={locals.checkoutPage.namePlaceholder}/>
+                </div>
 
-              <Input type="text" name="name" value={name} required onChange={e => setName(e.target.value)}
-                     placeholder={locals.checkoutPage.namePlaceholder}/>
-            </FormGroup>
+                <div className="mb-3">
+                  <label htmlFor="phone" className="form-label">{locals.checkoutPage.phone}</label>
+                  <input id="phone" className="form-control" type="number" name="phone" value={phone} required
+                         onChange={e => setPhone(e.target.value)}
+                         placeholder={locals.checkoutPage.phonePlaceholder}/>
+                </div>
 
-            <FormGroup>
-              <Label for="phone">{locals.checkoutPage.phone}</Label>
+                <div className="mb-3">
+                  <label htmlFor="fork" className="form-label">{locals.checkoutPage.stick}</label>
+                  <input id="fork" className="form-control" type="number" name="number" value={sushiSticks}
+                         onChange={e => setSushiSticks(e.target.value)}
+                         placeholder={locals.checkoutPage.stickPlaceholder}/>
+                </div>
 
-              <Input type="number" name="phone" value={phone} required onChange={e => setPhone(e.target.value)}
-                     placeholder={locals.checkoutPage.phonePlaceholder}/>
-            </FormGroup>
-
-            <FormGroup>
-              <Label for="fork">{locals.checkoutPage.stick}</Label>
-
-              <Input type="number" name="number" value={sushiSticks} onChange={e => setSushiSticks(e.target.value)}
-                     placeholder={locals.checkoutPage.stickPlaceholder}/>
-            </FormGroup>
-
-            <FormGroup>
-              <Label for="info">{locals.checkoutPage.optional}</Label>
-
-              <Input type="textarea" name="info" value={info} onChange={e => setInfo(e.target.value)}
-                     placeholder={locals.checkoutPage.optionalPlaceholder}/>
-            </FormGroup>
-          </Form>
-        </ModalBody>
-        <ModalFooter>
-          {/*<Button color="primary" onClick={submitButton} >Checkout order in whatsApp</Button>{' '}*/}
-          <Button color="primary" onClick={submitButton} >{locals.buttons.checkoutOrder}</Button>{' '}
-          <Button color="secondary" onClick={toggle}>{locals.buttons.cancel}</Button>
-        </ModalFooter>
-      </Modal>
-    </div>
+                <div className="mb-3">
+                  <label htmlFor="info" className="form-label">{locals.checkoutPage.optional}</label>
+                  <textarea id="info" className="form-control" name="info" value={info}
+                            onChange={e => setInfo(e.target.value)}
+                            placeholder={locals.checkoutPage.optionalPlaceholder}/>
+                </div>
+              </form>
+            </div>
+            <div className="modal-footer">
+              {/*<button className="btn btn-primary" onClick={submitButton}>Checkout order in whatsApp</button>*/}
+              <button type="button" className="btn btn-primary" onClick={submitButton}>{locals.buttons.checkoutOrder}</button>
+              <button type="button" className="btn btn-secondary" onClick={toggle}>{locals.buttons.cancel}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="modal-backdrop show"/>
+    </>
   );
 }
 

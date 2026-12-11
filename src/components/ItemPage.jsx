@@ -1,6 +1,6 @@
 import React, {useEffect} from "react";
 import {connect} from "react-redux";
-import {Redirect} from "react-router-dom";
+import {Navigate} from "react-router-dom";
 import {addToCart, clearCurrentItem} from "../redux/actions";
 import {get} from "lodash";
 
@@ -23,7 +23,7 @@ const ItemPage = (props) => {
     return () => props.clearCurrentItem();
   }, []);
 
-  if (!img) return <Redirect to='/sushi-home'/>
+  if (!img) return <Navigate to="/" replace/>
 
   const itemsInCart = inCart.find(el => el.id === id);
 
@@ -38,7 +38,7 @@ const ItemPage = (props) => {
 
   return (
     <div className="card mb-3 mt-3" style={{maxWidth: 'auto'}}>
-      <div className="row no-gutters">
+      <div className="row g-0">
         <div className="col-lg-7">
           <img src={img} className="card-img" alt="..."/>
         </div>

@@ -36,7 +36,7 @@ const CartItems = (props) => {
       <div className='mt-3'>
         <h5>{locals.cartPage.textGeneral}</h5>
 
-        <Link to={`/sushi-home`}>
+        <Link to='/'>
           <button className='btn btn-outline-warning mt-2'>{locals.buttons.backToHome}</button>
         </Link>
       </div>
@@ -52,7 +52,7 @@ const CartItems = (props) => {
           {locals.cartPage.textFinish}
 
         </p>
-        <Link to={`/sushi-home`}>
+        <Link to='/'>
           <button className='btn btn-outline-warning mt-2'>{locals.buttons.backToHome}</button>
         </Link>
       </div>

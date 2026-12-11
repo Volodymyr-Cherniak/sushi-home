@@ -31,7 +31,7 @@ const NavBar = (props) => {
       <Link to="/" className="navbar-brand">{locals.navbar.logo}</Link>
 
       <div className="collapse navbar-collapse" id="navbarText">
-        <ul className="navbar-nav mr-auto">
+        <ul className="navbar-nav me-auto">
           <li className="nav-item">
             <Link to='/' className=" nav-link">{locals.navbar.menuItems}</Link>
           </li>
@@ -44,7 +44,7 @@ const NavBar = (props) => {
         </ul>
         {totalItems > 0 &&
         <Link to='/cart'>
-          <button className="btn btn-outline-success mr-1">
+          <button className="btn btn-outline-success me-1">
             {locals.navbar.cart2 + ' '} <strong>{sumAllItems + ' '}₴</strong>
           </button>
         </Link>
