@@ -11,16 +11,9 @@ const NavBar = (props) => {
   const itemsInCart = get(props, 'itemsInCart', []);
   const locals = get(props, 'locals', {});
   const boolean = get(props, 'boolean', true);
-  const currentItem = get(props, 'currentItem', {});
 
   const totalItems = itemsInCart.length;
   const sumAllItems = itemsInCart.reduce((acc, curr) => acc + curr.sum, 0);
-
-  const isActive = () => {
-    if (Object.keys(currentItem).length) return false;
-    else if (totalItems) return false;
-    return true;
-  }
 
   const changeLang = () => {
     changeLanguage(boolean)
@@ -31,7 +24,7 @@ const NavBar = (props) => {
       <Link to="/" className="navbar-brand">{locals.navbar.logo}</Link>
 
       <div className="collapse navbar-collapse" id="navbarText">
-        <ul className="navbar-nav mr-auto">
+        <ul className="navbar-nav me-auto">
           <li className="nav-item">
             <Link to='/' className=" nav-link">{locals.navbar.menuItems}</Link>
           </li>
@@ -44,14 +37,13 @@ const NavBar = (props) => {
         </ul>
         {totalItems > 0 &&
         <Link to='/cart'>
-          <button className="btn btn-outline-success mr-1">
+          <button className="btn btn-outline-success me-1">
             {locals.navbar.cart2 + ' '} <strong>{sumAllItems + ' '}₴</strong>
           </button>
         </Link>
         }
 
-        {isActive() &&
-        <button className="btn btn-outline-success" onClick={changeLang}>{locals.buttons.language}</button>}
+        <button className="btn btn-outline-success" onClick={changeLang}>{locals.buttons.language}</button>
       </div>
     </nav>
   )
@@ -59,7 +51,6 @@ const NavBar = (props) => {
 
 const mapStateToProps = state => ({
   itemsInCart: state.inCart,
-  currentItem: state.currentItem,
   locals: state.localization,
   boolean: state.english,
 })

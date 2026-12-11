@@ -1,15 +1,16 @@
-import {applyMiddleware, createStore} from 'redux';
-import thunk from "redux-thunk";
+import {compose, legacy_createStore as createStore} from 'redux';
 import reducer from './reducer.js';
-import {composeWithDevTools} from 'redux-devtools-extension';
 import {loadState, saveState} from "./constants";
 
 export const oldState = loadState();
 
+const composeEnhancers =
+  (typeof window !== 'undefined' && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) || compose;
+
 const store = createStore(
   reducer,
   oldState,
-  composeWithDevTools(applyMiddleware(thunk)),
+  composeEnhancers(),
 );
 
 store.subscribe(() => {

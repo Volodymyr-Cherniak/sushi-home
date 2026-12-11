@@ -1,46 +1,35 @@
 import React, {useEffect} from "react";
 import {connect} from "react-redux";
-import {Redirect} from "react-router-dom";
-import {addToCart, clearCurrentItem} from "../redux/actions";
+import {Navigate, useParams} from "react-router-dom";
+import {addToCart, clearCurrentItem, pageItemById} from "../redux/actions";
 import {get} from "lodash";
 
 const ItemPage = (props) => {
-  const { addToCart } = props;
+  const {addToCart, pageItemById, clearCurrentItem, sushiItems} = props;
+  const id = Number(useParams().id);
 
-  const currentItem = get(props, 'currentItem', {});
-  const name = get(props, 'currentItem.name', '');
-  const img = get(props, 'currentItem.img', '');
-  const text = get(props, 'currentItem.text', '');
-  const price = get(props, 'currentItem.price', 0);
-  const weight = get(props, 'currentItem.weight', '');
-  const id = get(props, 'currentItem.id', 0);
-  const currency = get(props, 'currentItem.currency', '');
-  const inCart = get(props, 'inCart', []);
-  const locals = get(props, 'locals', {});
-  const inCartBtn = get(locals, 'buttons.inCart', '');
+  // the item comes from the URL, so reloading /item/5 keeps you on the item
+  const currentItem = sushiItems.find(el => el.id === id);
 
   useEffect(() => {
-    return () => props.clearCurrentItem();
-  }, []);
+    if (currentItem) pageItemById(id);
+    return () => clearCurrentItem();
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!img) return <Redirect to='/sushi-home'/>
+  if (!currentItem) return <Navigate to="/" replace/>
+
+  const {name, img, text, price, weight, currency} = currentItem;
+  const inCart = get(props, 'inCart', []);
+  const inCartBtn = get(props, 'locals.buttons.inCart', '');
 
   const itemsInCart = inCart.find(el => el.id === id);
-
-  const isItemsInCart = () => {
-    const countItemsInCart = get(itemsInCart, 'count', 0);
-    if(itemsInCart) {
-      return inCartBtn + ' ' + countItemsInCart
-    }
-    return inCartBtn
-  }
-
+  const buttonText = itemsInCart ? `${inCartBtn} ${itemsInCart.count}` : inCartBtn;
 
   return (
-    <div className="card mb-3 mt-3" style={{maxWidth: 'auto'}}>
-      <div className="row no-gutters">
+    <div className="card mb-3 mt-3">
+      <div className="row g-0">
         <div className="col-lg-7">
-          <img src={img} className="card-img" alt="..."/>
+          <img src={img} className="card-img" alt={name}/>
         </div>
         <div className="col-lg-5">
           <div className="card-body">
@@ -53,8 +42,9 @@ const ItemPage = (props) => {
                   <h5>{price + ' '}{currency}</h5>
                 </div>
                 <div className='col-auto'>
-                  <button className='btn btn-success' onClick={()=>addToCart(currentItem)}>
-                    {isItemsInCart()}
+                  <button className={itemsInCart ? 'btn btn-warning' : 'btn btn-success'}
+                          onClick={() => addToCart(currentItem)}>
+                    {buttonText}
                   </button>
                 </div>
               </div>
@@ -67,12 +57,13 @@ const ItemPage = (props) => {
 }
 
 const mapStateToProps = state => ({
-  currentItem: state.currentItem,
+  sushiItems: state.sushiItems,
   inCart: state.inCart,
   locals: state.localization,
 })
 const mapDispatchToProps = dispatch => ({
   addToCart: (args) => dispatch(addToCart(args)),
+  pageItemById: (id) => dispatch(pageItemById(id)),
   clearCurrentItem: () => dispatch(clearCurrentItem()),
 });
 

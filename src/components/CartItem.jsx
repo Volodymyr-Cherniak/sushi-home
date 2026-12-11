@@ -30,17 +30,17 @@ const CartItem = (props) => {
           </div>
 
           <div className="col-5 text-end">
-            <button className='btn btn-outline-secondary ml-auto btn-sm'
+            <button className='btn btn-outline-secondary ms-auto btn-sm'
                     onClick={() => decrementCount(itemInCart)}>-
             </button>
 
-            <span className=' ml-2 mr-2'><strong>{count}</strong></span>
+            <span className=' ms-2 me-2'><strong>{count}</strong></span>
 
-            <button className='btn btn-outline-secondary mr-auto btn-sm'
+            <button className='btn btn-outline-secondary me-auto btn-sm'
                     onClick={() => incrementCount(itemInCart)}>+
             </button>
 
-            <span className=' ml-1 mr-1'><strong>{sum + ' '}{currency}</strong></span>
+            <span className=' ms-1 me-1'><strong>{sum + ' '}{currency}</strong></span>
             <button className='btn btn-outline-danger ' onClick={() => deleteItem(itemInCart)}>{locals.buttons.remove}</button>
           </div>
         </div>

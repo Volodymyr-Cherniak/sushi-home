@@ -1,13 +1,26 @@
 import {Generalstate} from "../constans";
 
+const getLang = (english) => english ? Generalstate.language.eng : Generalstate.language.ukr;
 
-const initialState = {
-  localization: {...Generalstate.language.ukr.localization},
-  sushiItems: [...Generalstate.language.ukr.items],
-  currentItem: {},
-  inCart: [],
-  english: false,
+// Builds the full state from the few things we actually need to remember
+export const buildState = ({english = false, inCart = []} = {}) => {
+  const lang = getLang(english);
+  return {
+    localization: lang.localization,
+    sushiItems: lang.items,
+    currentItem: {},
+    // cart items always take name/img/text from the current menu data
+    inCart: inCart
+      .map(el => {
+        const fresh = lang.items.find(item => item.id === el.id);
+        return fresh ? {...fresh, count: el.count, sum: fresh.price * el.count} : null;
+      })
+      .filter(Boolean),
+    english,
+  };
 };
+
+const initialState = buildState();
 
 const sushiItems = (state = initialState, action) => {
   switch (action.type) {
@@ -15,43 +28,37 @@ const sushiItems = (state = initialState, action) => {
     case 'OPEN_PAGE_BY_ID':
       return ({
         ...state,
-        currentItem: state.sushiItems.find(el => el.id === action.payload)
+        currentItem: state.sushiItems.find(el => el.id === action.payload) || {}
       });
 
-    case 'ADD_ITEM_TO_CART':
-      return ({
+    case 'ADD_ITEM_TO_CART': {
+      const exist = state.inCart.some(el => el.id === action.payload.id);
+      return {
         ...state,
-        inCart: (() => {
-          const exist = state.inCart.filter(el => el.id === action.payload.id)
-          if (exist.length > 0) {
-            return state.inCart.map(el => {
-              if (el.id === action.payload.id) return {...el, count: el.count + 1, sum: el.sum + action.payload.price}
-              return el
-            })
-          }
-          return [...state.inCart, {...action.payload, sum: action.payload.price}]
-        })()
-      });
+        inCart: exist
+          ? state.inCart.map(el => el.id === action.payload.id
+            ? {...el, count: el.count + 1, sum: el.sum + action.payload.price}
+            : el)
+          : [...state.inCart, {...action.payload, count: 1, sum: action.payload.price}]
+      };
+    }
 
     case 'INCREMENT_COUNT':
       return {
         ...state,
-        inCart: state.inCart.map(el => {
-          if (el.id === action.payload.id) return {...el, count: el.count + 1, sum: el.sum + action.payload.price}
-          return el
-        })
+        inCart: state.inCart.map(el => el.id === action.payload.id
+          ? {...el, count: el.count + 1, sum: el.sum + action.payload.price}
+          : el)
       }
 
     case 'DECREMENT_COUNT':
       return {
         ...state,
-        inCart: state.inCart.map(el => {
-          if (el.id === action.payload.id) {
-            if (el.count > 1) return {...el, count: el.count - 1, sum: el.sum - action.payload.price}
-          }
-          return el
-        })
+        inCart: state.inCart.map(el => el.id === action.payload.id && el.count > 1
+          ? {...el, count: el.count - 1, sum: el.sum - action.payload.price}
+          : el)
       }
+
     case 'DELETE_ITEM_IN_CART':
       return {
         ...state,
@@ -70,25 +77,14 @@ const sushiItems = (state = initialState, action) => {
         currentItem: {},
       }
 
-    case 'CHANGE_LANGUAGE':
-      state.english = !state.english;
-      if (state.english) {
-        return {
-          ...state,
-          localization: Generalstate.language.eng.localization,
-          sushiItems: Generalstate.language.eng.items,
-          currentItem: {},
-          inCart: [],
-        }
-      } else {
-        return {
-          ...state,
-          localization: Generalstate.language.ukr.localization,
-          sushiItems: Generalstate.language.ukr.items,
-          currentItem: {},
-          inCart: [],
-        }
-      }
+    case 'CHANGE_LANGUAGE': {
+      // switch language but keep the cart (translated) and the opened item
+      const next = buildState({english: !state.english, inCart: state.inCart});
+      return {
+        ...next,
+        currentItem: next.sushiItems.find(el => el.id === state.currentItem.id) || {},
+      };
+    }
 
     default:
       return state;

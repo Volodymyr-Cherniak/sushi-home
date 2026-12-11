@@ -2,7 +2,7 @@ import React from "react";
 import {connect} from "react-redux";
 import {get} from 'lodash';
 
-const MenuItems = (props) => {
+const Contacts = (props) => {
   const locals = get(props, 'locals', {});
 
   return (
@@ -20,4 +20,4 @@ const mapStateToProps = state => ({
   locals: state.localization,
 })
 
-export default connect(mapStateToProps)(MenuItems);
+export default connect(mapStateToProps)(Contacts);

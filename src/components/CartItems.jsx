@@ -5,8 +5,7 @@ import {clearCart, decrementCount, deleteItem, incrementCount, pageItemById} fro
 import CartItem from "./CartItem";
 import Checkout from "./Checkout";
 import {get} from 'lodash';
-import sendEmail from "../senders/emailer";
-import sendText from "../senders/twilio";
+import sendWhatsApp from "../senders/whatsapp";
 
 const CartItems = (props) => {
   const {incrementCount, decrementCount, deleteItem, clearCart, pageItemById} = props;
@@ -19,14 +18,11 @@ const CartItems = (props) => {
 
   const toggle = () => setModal(!modal);
 
-  //twilio
-  const activeText = (args) => {
-    sendText(args, itemsInCart, setSuccess, clearCart)
-  }
-
-  // email-sender
-  const activeEmail = (args) => {
-    sendEmail(args, itemsInCart, setSuccess, clearCart)
+  // opens WhatsApp with the order text, then shows the "thank you" message
+  const sendOrder = (args) => {
+    sendWhatsApp(args, itemsInCart);
+    setSuccess(true);
+    clearCart();
   }
 
   const sumAllItems = itemsInCart.reduce((acc, curr) => acc + curr.sum, 0);
@@ -36,7 +32,7 @@ const CartItems = (props) => {
       <div className='mt-3'>
         <h5>{locals.cartPage.textGeneral}</h5>
 
-        <Link to={`/sushi-home`}>
+        <Link to='/'>
           <button className='btn btn-outline-warning mt-2'>{locals.buttons.backToHome}</button>
         </Link>
       </div>
@@ -52,7 +48,7 @@ const CartItems = (props) => {
           {locals.cartPage.textFinish}
 
         </p>
-        <Link to={`/sushi-home`}>
+        <Link to='/'>
           <button className='btn btn-outline-warning mt-2'>{locals.buttons.backToHome}</button>
         </Link>
       </div>
@@ -63,7 +59,7 @@ const CartItems = (props) => {
     <div>
       {
         itemsInCart.map(el =>
-          <CartItem key={el.name}
+          <CartItem key={el.id}
                     itemInCart={el}
                     incrementCount={incrementCount}
                     decrementCount={decrementCount}
@@ -81,7 +77,7 @@ const CartItems = (props) => {
       </div>
 
       <div>
-        <Checkout toggle={toggle} modal={modal} sendText={activeText} sendEmail={activeEmail} locals={locals}/>
+        <Checkout toggle={toggle} modal={modal} onSubmit={sendOrder} locals={locals}/>
       </div>
     </div>
   );

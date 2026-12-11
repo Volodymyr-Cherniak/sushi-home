@@ -1,3 +1,6 @@
+// Orders are sent to this WhatsApp number (digits only, with country code)
+export const WHATSAPP_NUMBER = '380972297460';
+
 export const Generalstate = {
   language: {
     eng: {
@@ -14,7 +17,7 @@ export const Generalstate = {
           backToHome: 'Back home page',
           clearCart: 'Clear cart',
           checkout: 'Checkout order for',
-          checkoutOrder: 'Checkout order',
+          checkoutOrder: 'Send order via WhatsApp',
           cancel: 'Cancel',
           remove: 'Delete',
           language: 'ukr',
@@ -26,7 +29,7 @@ export const Generalstate = {
         },
         cartPage: {
           textGeneral: 'Cart is empty',
-          textFinish: 'Thank you for your order, we will call you',
+          textFinish: 'Thank you! Please press Send in the WhatsApp chat that opened, and we will call you back.',
         },
         checkoutPage: {
           generalText: 'Checkout Page',
@@ -124,7 +127,7 @@ export const Generalstate = {
           price: 96.00,
           currency: '₴',
           text: 'Rice, Nori, Cream Cheese, Sesame White, Processed Cheese, Feta Cheese',
-          weigh: '205g',
+          weight: '205g',
           active: false,
           count: 1,
         },
@@ -135,7 +138,7 @@ export const Generalstate = {
           price: 89.00,
           currency: '₴',
           text: 'Rice, nori, cream cheese, cucumber, black sesame, oil fish',
-          weigh: '215g',
+          weight: '215g',
           active: false,
           count: 1,
         },
@@ -146,7 +149,7 @@ export const Generalstate = {
           price: 149.00,
           currency: '₴',
           text: 'Rice, Nori, Cream Cheese, Cucumber, Fresh Salmon',
-          weigh: '215g',
+          weight: '215g',
           active: false,
           count: 1,
         },
@@ -157,7 +160,7 @@ export const Generalstate = {
           price: 74.00,
           currency: '₴',
           text: 'Rice, Nori, Bake salmon',
-          weigh: '110g',
+          weight: '110g',
           active: false,
           count: 1,
         },
@@ -168,7 +171,7 @@ export const Generalstate = {
           price: 99.00,
           currency: '₴',
           text: 'Rice, Nori, Smoked salmon',
-          weigh: '110g',
+          weight: '110g',
           active: false,
           count: 1,
         },
@@ -189,8 +192,8 @@ export const Generalstate = {
           backToHome: 'На головну',
           clearCart: 'Очистити корзину',
           checkout: 'Зробити замовлення за',
-          checkoutOrder: 'Зробити замовлення',
-          cancel: 'Відінити',
+          checkoutOrder: 'Надіслати замовлення у WhatsApp',
+          cancel: 'Відмінити',
           remove: 'X',
           language: 'eng',
         },
@@ -201,11 +204,11 @@ export const Generalstate = {
         },
         cartPage: {
           textGeneral: 'Корзина пуста',
-          textFinish: 'Дякуємо за замовлення, ми вам передзвонимо.'
+          textFinish: 'Дякуємо! Натисніть «Надіслати» у чаті WhatsApp, що відкрився, і ми вам передзвонимо.'
         },
         checkoutPage: {
           generalText: 'Стіл замовлення',
-          name: 'Ваше імя',
+          name: "Ваше ім'я",
           namePlaceholder: 'Як вас звуть',
           phone: 'телефон',
           phonePlaceholder: 'Наприклад 0973366111',
@@ -288,7 +291,7 @@ export const Generalstate = {
           img: 'https://i.ibb.co/JtNWXLy/image.jpg',
           price: 134.00,
           currency: '₴',
-          text: 'Рис, Норі, Крем-сир, соус Унагі, Огірок, Кунжут білий, Зелена цибуля, Вугор, Лосось свіжий',
+          text: 'Рис, Норі, Огірок, Спайсі майонез, Майонез, Ікра тобіко чорна, Зелена цибуля, Тунець, Ікра тобіко червона',
           weight: '200г',
           active: false,
           count: 1,
