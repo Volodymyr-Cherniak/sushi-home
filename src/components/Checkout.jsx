@@ -30,6 +30,8 @@ const Checkout = (props) => {
     toggle();
   }
 
+  const canSubmit = name.trim() !== '' && phone.replace(/\D/g, '').length >= 9;
+
   if (!modal) return null;
 
   return (
@@ -52,7 +54,7 @@ const Checkout = (props) => {
 
                 <div className="mb-3">
                   <label htmlFor="phone" className="form-label">{locals.checkoutPage.phone}</label>
-                  <input id="phone" className="form-control" type="number" name="phone" value={phone} required
+                  <input id="phone" className="form-control" type="tel" name="phone" value={phone} required
                          onChange={e => setPhone(e.target.value)}
                          placeholder={locals.checkoutPage.phonePlaceholder}/>
                 </div>
@@ -74,7 +76,7 @@ const Checkout = (props) => {
             </div>
             <div className="modal-footer">
               {/*<button className="btn btn-primary" onClick={submitButton}>Checkout order in whatsApp</button>*/}
-              <button type="button" className="btn btn-primary" onClick={submitButton}>{locals.buttons.checkoutOrder}</button>
+              <button type="button" className="btn btn-primary" onClick={submitButton} disabled={!canSubmit}>{locals.buttons.checkoutOrder}</button>
               <button type="button" className="btn btn-secondary" onClick={toggle}>{locals.buttons.cancel}</button>
             </div>
           </div>

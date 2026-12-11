@@ -63,7 +63,7 @@ const CartItems = (props) => {
     <div>
       {
         itemsInCart.map(el =>
-          <CartItem key={el.name}
+          <CartItem key={el.id}
                     itemInCart={el}
                     incrementCount={incrementCount}
                     decrementCount={decrementCount}
