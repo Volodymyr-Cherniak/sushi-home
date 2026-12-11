@@ -17,7 +17,9 @@ export const Generalstate = {
           backToHome: 'Back home page',
           clearCart: 'Clear cart',
           checkout: 'Checkout order for',
-          checkoutOrder: 'Send order via WhatsApp',
+          checkoutOrder: 'Place order',
+          sending: 'Sending…',
+          whatsapp: 'Order via WhatsApp',
           cancel: 'Cancel',
           remove: 'Delete',
           language: 'ukr',
@@ -29,7 +31,8 @@ export const Generalstate = {
         },
         cartPage: {
           textGeneral: 'Cart is empty',
-          textFinish: 'Thank you! Please press Send in the WhatsApp chat that opened, and we will call you back.',
+          textFinish: 'Thank you for your order! We will call you back shortly.',
+          sendError: 'Could not send the order. Please try again or order via WhatsApp.',
         },
         checkoutPage: {
           generalText: 'Checkout Page',
@@ -192,7 +195,9 @@ export const Generalstate = {
           backToHome: 'На головну',
           clearCart: 'Очистити корзину',
           checkout: 'Зробити замовлення за',
-          checkoutOrder: 'Надіслати замовлення у WhatsApp',
+          checkoutOrder: 'Замовити',
+          sending: 'Надсилаємо…',
+          whatsapp: 'Замовити через WhatsApp',
           cancel: 'Відмінити',
           remove: 'X',
           language: 'eng',
@@ -204,7 +209,8 @@ export const Generalstate = {
         },
         cartPage: {
           textGeneral: 'Корзина пуста',
-          textFinish: 'Дякуємо! Натисніть «Надіслати» у чаті WhatsApp, що відкрився, і ми вам передзвонимо.'
+          textFinish: 'Дякуємо за замовлення! Ми скоро вам передзвонимо.',
+          sendError: 'Не вдалося надіслати замовлення. Спробуйте ще раз або замовте через WhatsApp.',
         },
         checkoutPage: {
           generalText: 'Стіл замовлення',

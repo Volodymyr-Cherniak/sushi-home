@@ -1,12 +1,15 @@
 import React, {useEffect, useState} from "react";
 
 const Checkout = (props) => {
-  const {toggle, modal, onSubmit, locals} = props;
+  const {toggle, modal, onSubmit, whatsappUrl, locals} = props;
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [sushiSticks, setSushiSticks] = useState('');
   const [info, setInfo] = useState('');
+  const [website, setWebsite] = useState(''); // hidden trap for spam bots
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
 
   // Close on Escape and lock page scroll while the modal is open
   useEffect(() => {
@@ -20,13 +23,22 @@ const Checkout = (props) => {
     };
   }, [modal, toggle]);
 
-  const submitButton = () => {
-    onSubmit({name, phone, sushiSticks, info});
-    setName('');
-    setPhone('');
-    setSushiSticks('');
-    setInfo('');
-    toggle();
+  const submitButton = async () => {
+    setSending(true);
+    setError(false);
+    try {
+      await onSubmit({name, phone, sushiSticks, info, website});
+      setName('');
+      setPhone('');
+      setSushiSticks('');
+      setInfo('');
+      toggle();
+    } catch (err) {
+      console.error(err);
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   const canSubmit = name.trim() !== '' && phone.replace(/\D/g, '').length >= 9;
@@ -71,10 +83,26 @@ const Checkout = (props) => {
                             onChange={e => setInfo(e.target.value)}
                             placeholder={locals.checkoutPage.optionalPlaceholder}/>
                 </div>
+                <input type="text" name="website" value={website} tabIndex="-1" autoComplete="off"
+                       onChange={e => setWebsite(e.target.value)}
+                       style={{position: 'absolute', left: '-9999px'}} aria-hidden="true"/>
               </form>
+
+              {error &&
+              <div className="alert alert-danger mb-0" role="alert">
+                {locals.cartPage.sendError}
+                <div className="mt-2">
+                  <a className="btn btn-success btn-sm" target="_blank" rel="noreferrer"
+                     href={whatsappUrl({name, phone, sushiSticks, info})}>
+                    {locals.buttons.whatsapp}
+                  </a>
+                </div>
+              </div>}
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-primary" onClick={submitButton} disabled={!canSubmit}>{locals.buttons.checkoutOrder}</button>
+              <button type="button" className="btn btn-primary" onClick={submitButton} disabled={!canSubmit || sending}>
+                {sending ? locals.buttons.sending : locals.buttons.checkoutOrder}
+              </button>
               <button type="button" className="btn btn-secondary" onClick={toggle}>{locals.buttons.cancel}</button>
             </div>
           </div>
