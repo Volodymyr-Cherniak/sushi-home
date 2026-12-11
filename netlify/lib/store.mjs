@@ -11,6 +11,9 @@ export const storeName = (context) => {
 
 export const contentStore = (context) => getStore({name: storeName(context), consistency: 'strong'});
 
+// dish photos uploaded in the admin panel (also split between production and previews)
+export const imageStore = (context) => getStore({name: `${storeName(context)}-images`, consistency: 'strong'});
+
 // Current content; the built-in menu if nothing was saved yet or storage fails
 export const loadContent = async (context) => {
   try {

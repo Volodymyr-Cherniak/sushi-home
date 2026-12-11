@@ -12,3 +12,82 @@
   gap: 1rem; padding: .75rem 1.25rem; background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .adm-main { max-width: 1000px; margin: 0 auto; padding: 1.25rem; }
+
+.adm-main { padding-bottom: 6rem; }
+.adm-tabs { display: flex; gap: .25rem; max-width: 1000px; margin: 0 auto; padding: 1rem 1.25rem 0; }
+.adm-tabs button {
+  border: 0; background: transparent; padding: .55rem 1.1rem; border-radius: 999px;
+  font-weight: 700; color: var(--muted);
+}
+.adm-tabs button.active { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+
+.adm-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.adm-section-head h2 { font-size: 1.5rem; margin: 0 0 .15rem; }
+
+.adm-list { display: flex; flex-direction: column; gap: .6rem; }
+.adm-dish {
+  display: flex; align-items: center; gap: .75rem; background: var(--surface);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: .6rem .75rem;
+}
+.adm-dish.is-hidden { opacity: .6; }
+.adm-order { display: flex; flex-direction: column; gap: .25rem; }
+.adm-order .btn-icon { width: 1.9rem; height: 1.6rem; font-size: .85rem; }
+.adm-order .btn-icon:disabled { opacity: .3; }
+.adm-dish-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: .85rem;
+  border: 0; background: transparent; text-align: left; padding: 0; color: inherit;
+}
+.adm-thumb {
+  width: 60px; height: 60px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+  background: #efe8dd; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.adm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.adm-dish-info { display: flex; flex-direction: column; min-width: 0; }
+.adm-dish-info strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adm-dish-info span { color: var(--muted); font-size: .9rem; }
+.adm-badge {
+  align-self: flex-start; margin-top: .2rem; background: #fde8e1; color: var(--accent-dark) !important;
+  border-radius: 999px; padding: .05rem .55rem; font-size: .75rem !important; font-weight: 700;
+}
+.adm-dish-actions { display: flex; align-items: center; gap: .5rem; }
+.adm-switch .form-check-input { width: 2.6em; height: 1.4em; cursor: pointer; }
+.adm-switch .form-check-input:checked { background-color: var(--green); border-color: var(--green); }
+.adm-switch .form-check-label { margin-left: .35rem; padding-top: .15rem; }
+
+.adm-photo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.adm-photo-img {
+  width: 140px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+  background: #efe8dd; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .85rem;
+}
+.adm-photo-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.adm-text-row { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.adm-text-row:first-child { border-top: 0; padding-top: 0; }
+.adm-text-label { padding-top: 1.9rem; }
+
+.adm-savebar {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 1040;
+  width: min(640px, calc(100% - 1.5rem)); display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--ink); color: #fff; border-radius: 999px; padding: .6rem .6rem .6rem 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); font-weight: 600;
+}
+.adm-savebar.done { background: var(--green); justify-content: center; padding: .85rem 1.25rem; }
+.adm-savebar .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .3); }
+.adm-savebar .btn-ghost:hover { background: rgba(255, 255, 255, .1); }
+
+@media (max-width: 767.98px) {
+  .adm-top { padding: .6rem .9rem; }
+  .adm-tabs { padding: .75rem .9rem 0; }
+  .adm-main { padding: 1rem .9rem 6rem; }
+  .adm-section-head { flex-direction: column; align-items: stretch; }
+  .adm-section-head .btn { width: 100%; }
+  .adm-dish { gap: .55rem; padding: .55rem; }
+  .adm-thumb { width: 52px; height: 52px; }
+  .adm-dish-main { gap: .6rem; }
+  .adm-dish-actions { flex-direction: column; gap: .35rem; }
+  .adm-text-row { grid-template-columns: 1fr; gap: .5rem; }
+  .adm-text-label { padding-top: 0; }
+  .adm-photo-img { width: 110px; }
+  .adm-savebar { border-radius: var(--radius); flex-direction: column; align-items: stretch; padding: .75rem; text-align: center; }
+  .adm-savebar .d-flex .btn { flex: 1; }
+}

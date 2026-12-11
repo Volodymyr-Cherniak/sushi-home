@@ -16,6 +16,12 @@ export const EDITABLE_TEXTS = {
   contactPage: ['textGeneral', 'workTime', 'myContactPhone'],
 };
 
+// only web links or links to our own site are allowed as photo addresses
+const imgUrl = (v) => {
+  const s = str(v, 1000);
+  return /^(https?:\/\/|\/(?!\/))/i.test(s) ? s : '';
+};
+
 const str = (v, max = 500) => (typeof v === 'string' ? v : v == null ? '' : String(v)).trim().slice(0, max);
 
 const defaultTexts = (lang) => {
@@ -60,7 +66,7 @@ export const normalizeContent = (raw) => {
       const weight = Math.floor(Number(it.weight));
       return {
         id,
-        img: str(it.img, 1000),
+        img: imgUrl(it.img),
         price: price >= 0 && price < 100000 ? Math.round(price * 100) / 100 : 0,
         weight: weight >= 0 && weight < 100000 ? weight : 0,
         hidden: !!it.hidden,
