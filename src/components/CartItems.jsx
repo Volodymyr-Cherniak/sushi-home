@@ -30,12 +30,10 @@ const CartItems = (props) => {
 
   if (!itemsInCart[0] && success === false) {
     return (
-      <div className='mt-3'>
-        <h5>{locals.cartPage.textGeneral}</h5>
-
-        <Link to='/'>
-          <button className='btn btn-outline-warning mt-2'>{locals.buttons.backToHome}</button>
-        </Link>
+      <div className="empty-state">
+        <span className="emoji" aria-hidden="true">🥢</span>
+        <h5 className="mb-3">{locals.cartPage.textGeneral}</h5>
+        <Link to='/' className='btn btn-accent'>{locals.buttons.backToHome}</Link>
       </div>
     )
   }
@@ -43,45 +41,49 @@ const CartItems = (props) => {
 
   if (success === true && !itemsInCart[0]) {
     return (
-      <div>
-        <p className='card mt-3 p-2'>
-
-          {locals.cartPage.textFinish}
-
-        </p>
-        <Link to='/'>
-          <button className='btn btn-outline-warning mt-2'>{locals.buttons.backToHome}</button>
-        </Link>
+      <div className="done-state">
+        <span className="emoji" aria-hidden="true">🎉</span>
+        <h5 className="mb-3">{locals.cartPage.textFinish}</h5>
+        <Link to='/' className='btn btn-ghost'>{locals.buttons.backToHome}</Link>
       </div>
     )
   }
 
   return (
-    <div>
-      {
-        itemsInCart.map(el =>
-          <CartItem key={el.id}
-                    itemInCart={el}
-                    incrementCount={incrementCount}
-                    decrementCount={decrementCount}
-                    deleteItem={deleteItem}
-                    openItemPage={pageItemById}
-                    locals={locals}
-          />
-        )
-      }
-      <div className='d-flex justify-content-between'>
-        <button className='btn btn-outline-danger' onClick={() => clearCart()}>{locals.buttons.clearCart}</button>
+    <>
+      <h1 className="page-title">{locals.navbar.cart}</h1>
+      <div className="cart-layout">
+        <div className="cart-list">
+          {
+            itemsInCart.map(el =>
+              <CartItem key={el.id}
+                        itemInCart={el}
+                        incrementCount={incrementCount}
+                        decrementCount={decrementCount}
+                        deleteItem={deleteItem}
+                        openItemPage={pageItemById}
+                        locals={locals}
+              />
+            )
+          }
+        </div>
 
-        <button className='btn btn-outline-success' onClick={toggle}>{`${locals.buttons.checkout} ${sumAllItems} `}₴
-        </button>
+        <aside className="summary">
+          <div className="total">
+            <span>{locals.cartPage.total}</span>
+            <strong>{sumAllItems} ₴</strong>
+          </div>
+          <button className='btn btn-accent btn-lg w-100 mb-2' onClick={toggle}>
+            {`${locals.buttons.checkout} ${sumAllItems} ₴`}
+          </button>
+          <button className='btn btn-ghost w-100' onClick={() => clearCart()}>{locals.buttons.clearCart}</button>
+        </aside>
       </div>
 
-      <div>
-        <Checkout toggle={toggle} modal={modal} onSubmit={placeOrder}
-                  whatsappUrl={(args) => whatsappOrderUrl(args, itemsInCart)} locals={locals}/>
-      </div>
-    </div>
+      <Checkout toggle={toggle} modal={modal} onSubmit={placeOrder}
+                whatsappUrl={(args) => whatsappOrderUrl(args, itemsInCart)}
+                locals={locals}/>
+    </>
   );
 }
 

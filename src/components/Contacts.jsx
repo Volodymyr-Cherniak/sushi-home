@@ -6,13 +6,24 @@ const Contacts = (props) => {
   const locals = get(props, 'locals', {});
 
   return (
-    <div className='mt-4 '>
-      <h5>{locals.contactPage.textGeneral}</h5>
-      <a href="https://www.facebook.com/">
-        Facebook
-      </a>
-      <p><strong>{locals.contactPage.myContactPhone}</strong>{' ' + locals.contactPage.workTime}</p>
-    </div>
+    <>
+      <h1 className="page-title">{locals.navbar.contact}</h1>
+      <div className="contact-card">
+        <p className="text-muted">{locals.contactPage.textGeneral}</p>
+        <div className="row-line">
+          <span aria-hidden="true">📞</span>
+          <strong>{locals.contactPage.myContactPhone}</strong>
+        </div>
+        <div className="row-line">
+          <span aria-hidden="true">🕒</span>
+          <span>{locals.contactPage.workTime}</span>
+        </div>
+        <div className="row-line">
+          <span aria-hidden="true">💬</span>
+          <a href="https://www.facebook.com/">Facebook</a>
+        </div>
+      </div>
+    </>
   );
 }
 

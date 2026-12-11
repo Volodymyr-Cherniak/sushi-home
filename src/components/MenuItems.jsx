@@ -7,7 +7,7 @@ import {get} from 'lodash';
 
 const MenuItems = (props) => {
   const sushiItems = get(props, 'sushiItems', []);
-
+  const hero = get(props, 'locals.hero', {});
 
   const openItemPage = (id) => {
     props.pageItemById(id)
@@ -18,22 +18,27 @@ const MenuItems = (props) => {
   }
 
   return (
-    <div>
-      <div className="card-deck">
-        <div className="row row-cols-xl-3 row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
-          {sushiItems.map(el => <Item key={el.id}
-                                      currentItem={el}
-                                      openItemPage={openItemPage}
-                                      addItemInCart={addItemInCart}
-          />)}
-        </div>
+    <>
+      <section className="hero">
+        <span className="hero-badge">{hero.badge}</span>
+        <h1>{hero.title}</h1>
+        <p>{hero.subtitle}</p>
+      </section>
+
+      <div className="menu-grid">
+        {sushiItems.map(el => <Item key={el.id}
+                                    currentItem={el}
+                                    openItemPage={openItemPage}
+                                    addItemInCart={addItemInCart}
+        />)}
       </div>
-    </div>
+    </>
   );
 }
 
 const mapStateToProps = state => ({
-  sushiItems: state.sushiItems
+  sushiItems: state.sushiItems,
+  locals: state.localization,
 });
 
 const mapDispatchToProps = dispatch => ({
