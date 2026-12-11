@@ -3,48 +3,34 @@ import {Link} from "react-router-dom";
 import {get} from 'lodash';
 
 const CartItem = (props) => {
-  const { decrementCount, incrementCount, deleteItem, openItemPage } = props;
+  const {decrementCount, incrementCount, deleteItem, openItemPage} = props;
 
   const itemInCart = get(props, 'itemInCart', {});
   const locals = get(props, 'locals', {});
-  const img = get(props, 'itemInCart.img', '');
-  const name = get(props, 'itemInCart.name', '');
-  const count = get(props, 'itemInCart.count', 0);
-  const sum = get(props, 'itemInCart.sum', 0);
-  const currency = get(props, 'itemInCart.currency', '');
-  const id = get(props, 'itemInCart.id', 0);
-
+  const {img = '', name = '', count = 0, sum = 0, price = 0, currency = '', id = 0} = itemInCart;
 
   return (
-    <div className="card mb-3 mt-2">
-      <div className="card-body">
-        <div className="row align-items-center">
-          <div className="col">
-            <Link to={`/item/${id}`} onClick={() => openItemPage(id)}>
-              <img src={img} alt="" style={{maxHeight: '5rem'}}/>
-            </Link>
-          </div>
+    <div className="cart-row">
+      <Link to={`/item/${id}`} onClick={() => openItemPage(id)}>
+        <img src={img} alt={name}/>
+      </Link>
 
-          <div className="col text-center">
-            <h5>{name}</h5>
-          </div>
-
-          <div className="col-5 text-end">
-            <button className='btn btn-outline-secondary ms-auto btn-sm'
-                    onClick={() => decrementCount(itemInCart)}>-
-            </button>
-
-            <span className=' ms-2 me-2'><strong>{count}</strong></span>
-
-            <button className='btn btn-outline-secondary me-auto btn-sm'
-                    onClick={() => incrementCount(itemInCart)}>+
-            </button>
-
-            <span className=' ms-1 me-1'><strong>{sum + ' '}{currency}</strong></span>
-            <button className='btn btn-outline-danger ' onClick={() => deleteItem(itemInCart)}>{locals.buttons.remove}</button>
-          </div>
-        </div>
+      <div className="info">
+        <Link to={`/item/${id}`} className="name" onClick={() => openItemPage(id)}>{name}</Link>
+        <span className="unit">{price} {currency}</span>
       </div>
+
+      <div className="stepper">
+        <button className="btn-icon" aria-label="-1" disabled={count <= 1}
+                onClick={() => decrementCount(itemInCart)}>−</button>
+        <strong>{count}</strong>
+        <button className="btn-icon" aria-label="+1" onClick={() => incrementCount(itemInCart)}>+</button>
+      </div>
+
+      <span className="sum">{sum} {currency}</span>
+
+      <button className="btn-icon del" aria-label={locals.buttons.remove} title={locals.buttons.remove}
+              onClick={() => deleteItem(itemInCart)}>✕</button>
     </div>
   );
 }

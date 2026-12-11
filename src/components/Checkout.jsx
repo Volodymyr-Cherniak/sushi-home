@@ -48,7 +48,7 @@ const Checkout = (props) => {
   return (
     <>
       <div className="modal d-block" tabIndex="-1" role="dialog" aria-modal="true" onClick={toggle}>
-        <div className="modal-dialog" onClick={e => e.stopPropagation()}>
+        <div className="modal-dialog modal-dialog-centered" onClick={e => e.stopPropagation()}>
           <div className="modal-content">
             <div className="modal-header">
               <h5 className="modal-title">{locals.checkoutPage.generalText}</h5>
@@ -100,10 +100,10 @@ const Checkout = (props) => {
               </div>}
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-primary" onClick={submitButton} disabled={!canSubmit || sending}>
+              <button type="button" className="btn btn-accent" onClick={submitButton} disabled={!canSubmit || sending}>
                 {sending ? locals.buttons.sending : locals.buttons.checkoutOrder}
               </button>
-              <button type="button" className="btn btn-secondary" onClick={toggle}>{locals.buttons.cancel}</button>
+              <button type="button" className="btn btn-ghost" onClick={toggle}>{locals.buttons.cancel}</button>
             </div>
           </div>
         </div>
