@@ -1,3 +1,6 @@
+// Orders are sent to this WhatsApp number (digits only, with country code)
+export const WHATSAPP_NUMBER = '380972297460';
+
 export const Generalstate = {
   language: {
     eng: {
@@ -14,7 +17,7 @@ export const Generalstate = {
           backToHome: 'Back home page',
           clearCart: 'Clear cart',
           checkout: 'Checkout order for',
-          checkoutOrder: 'Checkout order',
+          checkoutOrder: 'Send order via WhatsApp',
           cancel: 'Cancel',
           remove: 'Delete',
           language: 'ukr',
@@ -26,7 +29,7 @@ export const Generalstate = {
         },
         cartPage: {
           textGeneral: 'Cart is empty',
-          textFinish: 'Thank you for your order, we will call you',
+          textFinish: 'Thank you! Please press Send in the WhatsApp chat that opened, and we will call you back.',
         },
         checkoutPage: {
           generalText: 'Checkout Page',
@@ -189,7 +192,7 @@ export const Generalstate = {
           backToHome: 'На головну',
           clearCart: 'Очистити корзину',
           checkout: 'Зробити замовлення за',
-          checkoutOrder: 'Зробити замовлення',
+          checkoutOrder: 'Надіслати замовлення у WhatsApp',
           cancel: 'Відмінити',
           remove: 'X',
           language: 'eng',
@@ -201,7 +204,7 @@ export const Generalstate = {
         },
         cartPage: {
           textGeneral: 'Корзина пуста',
-          textFinish: 'Дякуємо за замовлення, ми вам передзвонимо.'
+          textFinish: 'Дякуємо! Натисніть «Надіслати» у чаті WhatsApp, що відкрився, і ми вам передзвонимо.'
         },
         checkoutPage: {
           generalText: 'Стіл замовлення',

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 
 const Checkout = (props) => {
-  const {toggle, modal, sendEmail, locals} = props;
+  const {toggle, modal, onSubmit, locals} = props;
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -21,8 +21,7 @@ const Checkout = (props) => {
   }, [modal, toggle]);
 
   const submitButton = () => {
-    //sendText({name, phone, sushiSticks, info}); //from twilio to whatsapp
-    sendEmail({name, phone, sushiSticks, info}); //from sendgrid to email
+    onSubmit({name, phone, sushiSticks, info});
     setName('');
     setPhone('');
     setSushiSticks('');
@@ -75,7 +74,6 @@ const Checkout = (props) => {
               </form>
             </div>
             <div className="modal-footer">
-              {/*<button className="btn btn-primary" onClick={submitButton}>Checkout order in whatsApp</button>*/}
               <button type="button" className="btn btn-primary" onClick={submitButton} disabled={!canSubmit}>{locals.buttons.checkoutOrder}</button>
               <button type="button" className="btn btn-secondary" onClick={toggle}>{locals.buttons.cancel}</button>
             </div>
