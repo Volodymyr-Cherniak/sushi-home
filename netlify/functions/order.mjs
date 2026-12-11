@@ -1,0 +1,51 @@
+// Netlify Function (URL: /.netlify/functions/order): receives an order from the site and sends it to Telegram.
+// Needs two environment variables in Netlify (Site configuration → Environment variables):
+//   TELEGRAM_BOT_TOKEN – token from @BotFather
+//   TELEGRAM_CHAT_ID   – your chat id (where the bot writes)
+import {buildOrderText, validateOrder} from "../../src/order/orderText.js";
+
+const json = (status, body) => new Response(JSON.stringify(body), {
+  status,
+  headers: {'Content-Type': 'application/json'},
+});
+
+export default async (req) => {
+  if (req.method !== 'POST') return json(405, {ok: false, error: 'method'});
+
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) {
+    console.error('TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set');
+    return json(500, {ok: false, error: 'config'});
+  }
+
+  let order;
+  try {
+    order = await req.json();
+  } catch {
+    return json(400, {ok: false, error: 'json'});
+  }
+
+  // hidden "website" field: real people never fill it, simple bots do
+  if (order.website) return json(200, {ok: true});
+
+  const problem = validateOrder(order, order.items);
+  if (problem) return json(400, {ok: false, error: problem});
+
+  try {
+    const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({chat_id: chatId, text: buildOrderText(order, order.items)}),
+    });
+    if (!tg.ok) {
+      console.error('Telegram error', tg.status, await tg.text());
+      return json(502, {ok: false, error: 'telegram'});
+    }
+  } catch (err) {
+    console.error('Telegram request failed', err);
+    return json(502, {ok: false, error: 'telegram'});
+  }
+
+  return json(200, {ok: true});
+};

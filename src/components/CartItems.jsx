@@ -5,7 +5,8 @@ import {clearCart, decrementCount, deleteItem, incrementCount, pageItemById} fro
 import CartItem from "./CartItem";
 import Checkout from "./Checkout";
 import {get} from 'lodash';
-import sendWhatsApp from "../senders/whatsapp";
+import sendOrder from "../senders/order";
+import {whatsappOrderUrl} from "../senders/whatsapp";
 
 const CartItems = (props) => {
   const {incrementCount, decrementCount, deleteItem, clearCart, pageItemById} = props;
@@ -18,9 +19,9 @@ const CartItems = (props) => {
 
   const toggle = () => setModal(!modal);
 
-  // opens WhatsApp with the order text, then shows the "thank you" message
-  const sendOrder = (args) => {
-    sendWhatsApp(args, itemsInCart);
+  // sends the order to Telegram; throws if it failed (Checkout shows the error)
+  const placeOrder = async (args) => {
+    await sendOrder(args, itemsInCart);
     setSuccess(true);
     clearCart();
   }
@@ -77,7 +78,8 @@ const CartItems = (props) => {
       </div>
 
       <div>
-        <Checkout toggle={toggle} modal={modal} onSubmit={sendOrder} locals={locals}/>
+        <Checkout toggle={toggle} modal={modal} onSubmit={placeOrder}
+                  whatsappUrl={(args) => whatsappOrderUrl(args, itemsInCart)} locals={locals}/>
       </div>
     </div>
   );
