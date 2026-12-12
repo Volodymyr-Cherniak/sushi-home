@@ -21,7 +21,7 @@ const CartItems = (props) => {
 
   // sends the order to Telegram; throws if it failed (Checkout shows the error)
   const placeOrder = async (args) => {
-    await sendOrder(args, itemsInCart);
+    await sendOrder(args, itemsInCart, props.english ? 'eng' : 'ukr');
     setSuccess(true);
     clearCart();
   }
@@ -91,6 +91,7 @@ const mapStateToProps = state => ({
   itemsInCart: state.inCart,
   locals: state.localization,
   content: state.content,
+  english: state.english,
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -4,6 +4,7 @@
 //   TELEGRAM_CHAT_ID   – your chat id (where the bot writes)
 import {buildOrderText, validateOrder} from "../../src/order/orderText.js";
 import {loadContent} from "../lib/store.mjs";
+import {buildOrderRecord, erasePersonalData, saveOrder} from "../lib/orders.mjs";
 
 const json = (status, body) => new Response(JSON.stringify(body), {
   status,
@@ -36,11 +37,13 @@ export default async (req, context) => {
   const problem = validateOrder(order, order.items, content);
   if (problem) return json(400, {ok: false, error: problem});
 
+  const record = buildOrderRecord(order, content);
+
   try {
     const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: chatId, text: buildOrderText(order, order.items, content)}),
+      body: JSON.stringify({chat_id: chatId, text: `№ ${record.code}\n${buildOrderText(order, order.items, content)}`}),
     });
     if (!tg.ok) {
       console.error('Telegram error', tg.status, await tg.text());
@@ -51,5 +54,13 @@ export default async (req, context) => {
     return json(502, {ok: false, error: 'telegram'});
   }
 
-  return json(200, {ok: true});
+  // order history for the admin panel; a storage problem must not break the order itself
+  try {
+    await saveOrder(context, record);
+    await erasePersonalData(context);
+  } catch (err) {
+    console.error('Could not save order to history', err);
+  }
+
+  return json(200, {ok: true, code: record.code});
 };
