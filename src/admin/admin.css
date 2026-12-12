@@ -129,3 +129,23 @@
   .adm-order-foot .d-flex .btn { flex: 1; }
 }
 .adm-del { width: 2rem; height: 2rem; font-size: .95rem; }
+
+/* ---- changed (unsaved) text fields ---- */
+.adm-field-label { display: flex; align-items: center; gap: .4rem; margin-bottom: .35rem; min-height: 1.5rem; }
+.adm-field.is-changed .form-control {
+  background: #fff8e1; border-color: #f2b705; box-shadow: 0 0 0 .2rem rgba(242, 183, 5, .18);
+}
+.adm-changed-tag {
+  font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  background: #f2b705; color: #3b2f00; border-radius: 999px; padding: .05rem .45rem;
+}
+.adm-revert {
+  margin-left: auto; border: 0; background: transparent; color: var(--muted);
+  font-size: 1rem; line-height: 1; padding: .1rem .3rem; border-radius: 6px;
+}
+.adm-revert:hover { background: #f3eee6; color: var(--ink); }
+.adm-was {
+  margin-top: .3rem; font-size: .8rem; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.adm-changed-count { color: #9a7400; font-weight: 700; }

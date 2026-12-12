@@ -126,7 +126,7 @@ const Dashboard = ({onLogout, onSessionLost}) => {
         {draft && tab === 'menu' &&
           <MenuEditor items={draft.items} onChange={items => setDraft({...draft, items})}/>}
         {draft && tab === 'texts' &&
-          <TextsEditor texts={draft.texts} onChange={texts => setDraft({...draft, texts})}/>}
+          <TextsEditor texts={draft.texts} saved={saved.texts} onChange={texts => setDraft({...draft, texts})}/>}
       </main>
 
       {(dirty || status.done) &&
