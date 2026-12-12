@@ -91,3 +91,40 @@
   .adm-savebar { border-radius: var(--radius); flex-direction: column; align-items: stretch; padding: .75rem; text-align: center; }
   .adm-savebar .d-flex .btn { flex: 1; }
 }
+
+/* ---- Orders ---- */
+.adm-tab-badge {
+  display: inline-block; min-width: 1.3rem; margin-left: .4rem; padding: 0 .35rem; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: .75rem; line-height: 1.3rem; text-align: center;
+}
+.adm-chips { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .2rem; }
+.adm-chips button {
+  flex-shrink: 0; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: .35rem .85rem; font-weight: 600; font-size: .9rem;
+}
+.adm-chips button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.adm-chips .cnt { opacity: .6; margin-left: .2rem; }
+
+.adm-order-card { padding: 1rem 1.1rem; border-left: 4px solid transparent; }
+.adm-order-card.st-new { border-left-color: var(--accent); }
+.adm-order-card.st-done { border-left-color: var(--green); }
+.adm-order-card.st-cancelled { border-left-color: #b9b1a5; opacity: .75; }
+.adm-order-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+.adm-status { font-size: .78rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; }
+.adm-status.st-new { background: #fde8e1; color: var(--accent-dark); }
+.adm-status.st-done { background: var(--green-soft); color: var(--green); }
+.adm-status.st-cancelled { background: #efebe5; color: var(--muted); }
+.adm-order-client { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-weight: 700; margin-bottom: .5rem; }
+.adm-order-client a { color: var(--accent); text-decoration: none; }
+.adm-order-items { list-style: none; padding: 0; margin: 0 0 .5rem; border-top: 1px dashed var(--line); }
+.adm-order-items li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+.adm-order-items li span:last-child { white-space: nowrap; font-weight: 600; }
+.adm-order-note { background: var(--bg); border-radius: 10px; padding: .5rem .75rem; font-size: .92rem; margin-bottom: .5rem; }
+.adm-order-foot { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+
+@media (max-width: 767.98px) {
+  .adm-tabs { overflow-x: auto; }
+  .adm-tabs button { flex-shrink: 0; }
+  .adm-order-foot { flex-direction: column; align-items: stretch; }
+  .adm-order-foot .d-flex .btn { flex: 1; }
+}

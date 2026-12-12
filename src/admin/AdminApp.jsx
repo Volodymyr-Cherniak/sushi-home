@@ -1,8 +1,9 @@
-import React, {useEffect, useMemo, useState} from "react";
+import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Link} from "react-router-dom";
 import {adminApi} from "./api";
 import MenuEditor from "./MenuEditor";
 import TextsEditor from "./TextsEditor";
+import OrdersView from "./OrdersView";
 import "./admin.css";
 
 const ERRORS = {
@@ -52,7 +53,9 @@ const SAVE_ERRORS = {
 const Dashboard = ({onLogout, onSessionLost}) => {
   const [saved, setSaved] = useState(null);   // what is on the site now
   const [draft, setDraft] = useState(null);   // what the manager is editing
-  const [tab, setTab] = useState('menu');
+  const [tab, setTab] = useState('orders');
+  const [newOrders, setNewOrders] = useState(0);
+  const ordersSessionLost = useCallback(() => onSessionLost(), [onSessionLost]);
   const [status, setStatus] = useState({busy: false, error: '', done: false});
 
   const load = async () => {
@@ -109,13 +112,17 @@ const Dashboard = ({onLogout, onSessionLost}) => {
       </header>
 
       <nav className="adm-tabs">
+        <button className={tab === 'orders' ? 'active' : ''} onClick={() => setTab('orders')}>
+          Замовлення{newOrders > 0 && <span className="adm-tab-badge">{newOrders}</span>}
+        </button>
         <button className={tab === 'menu' ? 'active' : ''} onClick={() => setTab('menu')}>Меню</button>
         <button className={tab === 'texts' ? 'active' : ''} onClick={() => setTab('texts')}>Тексти</button>
       </nav>
 
       <main className="adm-main">
         {status.error && <div className="alert alert-danger">{status.error}</div>}
-        {!draft && !status.error && <div className="text-center py-5"><div className="spinner-border"/></div>}
+        <OrdersView active={tab === 'orders'} onNewCount={setNewOrders} onSessionLost={ordersSessionLost}/>
+        {!draft && !status.error && tab !== 'orders' && <div className="text-center py-5"><div className="spinner-border"/></div>}
         {draft && tab === 'menu' &&
           <MenuEditor items={draft.items} onChange={items => setDraft({...draft, items})}/>}
         {draft && tab === 'texts' &&
@@ -158,9 +165,9 @@ const AdminApp = () => {
   };
 
   // keepPage: the session expired during saving - show the error, don't throw the edits away
-  const sessionLost = (keepPage) => {
+  const sessionLost = useCallback((keepPage) => {
     if (!keepPage) setState(s => ({...s, loggedIn: false}));
-  };
+  }, []);
 
   if (state.loading) return <div className="adm-center"><div className="spinner-border"/></div>;
   if (!state.loggedIn) return <Login configured={state.configured} onLogin={check}/>;
