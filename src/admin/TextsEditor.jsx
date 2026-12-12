@@ -63,7 +63,7 @@ const TextsEditor = ({texts, saved, onChange}) => {
                   <Field id={id} className="form-control" rows={f.long ? 2 : undefined}
                          value={value} aria-describedby={changed ? `${id}-was` : undefined}
                          onChange={e => set(lang, f.section, f.key, e.target.value)}/>
-                  {changed && <div id={`${id}-was`} className="adm-was">Було: {before || <em>порожньо</em>}</div>}
+                  {changed && <div id={`${id}-was`} className="adm-was" title={before}>Було: {before || <em>порожньо</em>}</div>}
                 </div>
               );
             })}
