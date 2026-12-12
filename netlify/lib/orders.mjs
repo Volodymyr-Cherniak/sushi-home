@@ -55,8 +55,20 @@ export const listOrders = async (context, month) => {
   return records.filter(Boolean).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 };
 
+const KEY_RE = /^o\/\d{4}-\d{2}\/[\w:.-]+$/;
+
+// removes one order for good; false if it does not exist
+export const deleteOrder = async (context, key) => {
+  if (!KEY_RE.test(key)) return false;
+  const store = ordersStore(context);
+  const rec = await store.get(key, {type: 'json'});
+  if (!rec) return false;
+  await store.delete(key);
+  return true;
+};
+
 export const setStatus = async (context, key, status) => {
-  if (!STATUSES.includes(status) || !/^o\/\d{4}-\d{2}\/[\w:.-]+$/.test(key)) return null;
+  if (!STATUSES.includes(status) || !KEY_RE.test(key)) return null;
   const store = ordersStore(context);
   const rec = await store.get(key, {type: 'json'});
   if (!rec) return null;

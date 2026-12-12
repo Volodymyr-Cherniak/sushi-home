@@ -1,8 +1,9 @@
 // Admin: order history. URL: /.netlify/functions/admin-orders
 //   GET   ?month=2026-12 -> {months, month, orders}
 //   PATCH {key, status}  -> change status (new / done / cancelled)
+//   DELETE {key}         -> delete the order from history
 import {json, requireAdmin} from "../lib/auth.mjs";
-import {listMonths, listOrders, setStatus} from "../lib/orders.mjs";
+import {deleteOrder, listMonths, listOrders, setStatus} from "../lib/orders.mjs";
 
 export default async (req, context) => {
   const denied = requireAdmin(req);
@@ -23,6 +24,14 @@ export default async (req, context) => {
       const updated = await setStatus(context, String(body.key || ''), String(body.status || ''));
       if (!updated) return json(400, {ok: false, error: 'bad_request'});
       return json(200, {ok: true, order: updated});
+    }
+
+    if (req.method === 'DELETE') {
+      let body = {};
+      try { body = await req.json(); } catch { /* empty */ }
+      const deleted = await deleteOrder(context, String(body.key || ''));
+      if (!deleted) return json(404, {ok: false, error: 'not_found'});
+      return json(200, {ok: true});
     }
   } catch (err) {
     console.error('Orders error', err);

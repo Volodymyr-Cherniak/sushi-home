@@ -64,6 +64,17 @@ const OrdersView = ({active, onNewCount, onSessionLost}) => {
     setData(d => ({...d, orders: d.orders.map(o => (o.key === order.key ? res.order : o))}));
   };
 
+  const remove = async (order) => {
+    if (!window.confirm(`Видалити замовлення №${order.code} з історії назавжди? Його не буде і в аналітиці.`)) return;
+    setBusyKey(order.key);
+    const res = await adminApi('admin-orders', {method: 'DELETE', body: {key: order.key}});
+    setBusyKey(null);
+    if (res.status === 401) return onSessionLost();
+    // 404: already deleted (e.g. from another device) - just drop it from the list too
+    if (!res.ok && res.status !== 404) return setError('Не вдалося видалити. Спробуйте ще раз.');
+    setData(d => ({...d, orders: d.orders.filter(o => o.key !== order.key)}));
+  };
+
   if (!active) return null;
 
   const counts = FILTERS.reduce((acc, f) => ({
@@ -112,7 +123,11 @@ const OrdersView = ({active, onNewCount, onSessionLost}) => {
                 <strong>№{o.code}</strong>
                 <span className="text-muted ms-2">{timeLabel(o.createdAt)}</span>
               </div>
-              <span className={`adm-status ${STATUS[o.status].cls}`}>{STATUS[o.status].label}</span>
+              <div className="d-flex align-items-center gap-2">
+                <span className={`adm-status ${STATUS[o.status].cls}`}>{STATUS[o.status].label}</span>
+                <button className="btn-icon adm-del" aria-label="Видалити замовлення" title="Видалити з історії"
+                        disabled={busyKey === o.key} onClick={() => remove(o)}>🗑</button>
+              </div>
             </div>
 
             {o.anonymized
