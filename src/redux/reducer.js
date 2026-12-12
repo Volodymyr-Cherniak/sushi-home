@@ -1,18 +1,20 @@
-import {Generalstate} from "../constans";
-
-const getLang = (english) => english ? Generalstate.language.eng : Generalstate.language.ukr;
+import {defaultContent, localizeItems, localizeTexts} from "../content/content";
 
 // Builds the full state from the few things we actually need to remember
-export const buildState = ({english = false, inCart = []} = {}) => {
-  const lang = getLang(english);
+// plus the current content (menu and texts the manager edits)
+export const buildState = ({english = false, inCart = [], content = defaultContent} = {}) => {
+  const lang = english ? 'eng' : 'ukr';
+  const items = localizeItems(content, lang);
   return {
-    localization: lang.localization,
-    sushiItems: lang.items,
+    content,
+    localization: localizeTexts(content, lang),
+    sushiItems: items,
     currentItem: {},
-    // cart items always take name/img/text from the current menu data
+    // cart items always take name/img/price from the current menu;
+    // dishes removed or put on the stop-list drop out of the cart
     inCart: inCart
       .map(el => {
-        const fresh = lang.items.find(item => item.id === el.id);
+        const fresh = items.find(item => item.id === el.id);
         return fresh ? {...fresh, count: el.count, sum: fresh.price * el.count} : null;
       })
       .filter(Boolean),
@@ -79,7 +81,16 @@ const sushiItems = (state = initialState, action) => {
 
     case 'CHANGE_LANGUAGE': {
       // switch language but keep the cart (translated) and the opened item
-      const next = buildState({english: !state.english, inCart: state.inCart});
+      const next = buildState({english: !state.english, inCart: state.inCart, content: state.content});
+      return {
+        ...next,
+        currentItem: next.sushiItems.find(el => el.id === state.currentItem.id) || {},
+      };
+    }
+
+    case 'SET_CONTENT': {
+      // fresh menu from the server; keep cart, language and the open item
+      const next = buildState({english: state.english, inCart: state.inCart, content: action.payload});
       return {
         ...next,
         currentItem: next.sushiItems.find(el => el.id === state.currentItem.id) || {},

@@ -13,3 +13,8 @@
   for = "/*"
     [headers.values]
     Access-Control-Allow-Origin = "*"
+[[headers]]
+  # keep the admin panel out of search engines
+  for = "/admin/*"
+    [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

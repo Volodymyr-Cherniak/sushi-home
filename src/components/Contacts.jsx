@@ -10,10 +10,13 @@ const Contacts = (props) => {
       <h1 className="page-title">{locals.navbar.contact}</h1>
       <div className="contact-card">
         <p className="text-muted">{locals.contactPage.textGeneral}</p>
+        {locals.contactPage.myContactPhone &&
         <div className="row-line">
           <span aria-hidden="true">📞</span>
-          <strong>{locals.contactPage.myContactPhone}</strong>
-        </div>
+          <a href={`tel:${locals.contactPage.myContactPhone.replace(/[^\d+]/g, '')}`}>
+            {locals.contactPage.myContactPhone}
+          </a>
+        </div>}
         <div className="row-line">
           <span aria-hidden="true">🕒</span>
           <span>{locals.contactPage.workTime}</span>

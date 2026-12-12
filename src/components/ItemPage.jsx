@@ -38,7 +38,7 @@ const ItemPage = (props) => {
             <div className="info">
               <h1>{name}</h1>
               <p className="ingredients">{text}</p>
-              <p><span className="weight ms-0">{weight}</span></p>
+              {weight && <p><span className="weight ms-0">{weight}</span></p>}
               <div className="buy">
                 <span className="price fs-3">{price} {currency}</span>
                 <button className={itemsInCart ? 'btn btn-incart btn-lg' : 'btn btn-accent btn-lg'}
